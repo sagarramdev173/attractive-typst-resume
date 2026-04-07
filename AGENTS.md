@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Project Overview
-Single-page resume template built with Typst. It ships a custom layout DSL (`template.typ`), a sample resume (`resume.typ`), bundled Mulish fonts, and a tiny build script for repeatable PDF generation.
+| Single-page resume template built with Typst. It ships a custom layout DSL (`template.typ`), a sample resume (`resume.typ`), bundled Mulish fonts, a tiny build script for repeatable PDF generation, and an updated April 2026 sample resume (`sagar_resume_april_2026.pdf`).
 
 ## Tech Stack & Environment
 - Language: Typst (typesetting language; works well with Typst ≥0.11).
