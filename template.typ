@@ -25,20 +25,25 @@
   sidebar: (),
   body) = {
 
+  set text(size: 8.5pt, hyphenate: false)
+  set par(leading: 0.42em, justify: true)
+  set list(spacing: 0.14em)
+
   let backgroundTitle(content) = {
-    align(center, box(fill: theme, text(white, size: 1.25em, weight: "bold", upper(content)), width: 1fr, inset: 0.3em))
+    block(above: 0.3em, below: 0.14em,
+      align(center, box(fill: theme, text(white, size: 0.95em, weight: "bold", upper(content)), width: 1fr, inset: 0.2em))
+    )
   }
 
   let secondaryTitle(content) = {
-    text(weight: "bold", size: 1.125em, upper(content))
+    text(weight: "bold", size: 0.92em, upper(content))
   }
 
   let italicColorTitle(content) = {
-    text(weight: "bold", style: "italic", size: 1.125em, theme, content)
+    text(weight: "bold", style: "italic", size: 0.88em, theme, content)
   }
 
-
-  // Ensure we always have an array to safely call array helpers like `map`.
+  // Ensure we always have an array to safely call helpers like `map`.
   let ensureArray(value) = {
     if type(value) == array {
       value
@@ -50,31 +55,29 @@
   }
 
 
-  let formattedName = block(upper(text(2.5em, weight: "bold", theme, name)))
+  let formattedName = block(upper(text(1.72em, weight: "bold", theme, name)))
 
-  let formattedTitle = block(upper(text(2.25em, gray.darken(50%), title)))
+  let formattedTitle = block(upper(text(1.02em, gray.darken(50%), title)))
 
-  let titleColumn = align(center)[
-    #formattedName
-    #formattedTitle
+  let contactColumn = align(center)[
+    #set text(size: 0.93em)
+    #contact.map(c => {
+      if c.link == none [
+        #c.text
+      ] else [
+        #link(c.link, text(theme, c.text))
+      ]
+    }).join([ #text(theme, " • ") ])
   ]
 
-  let contactColumn = align(center)[#contact.map(c => {
-    if c.link == none [
-      #c.text\
-    ] else [
-      #underline(link(c.link, text(theme, c.text)))\
-    ]
-  }).join()]
-
-  grid(
-    columns: (1fr, 2fr),
-    column-gutter: 2em,
-    contactColumn,
-    titleColumn,
-  )
+  align(center)[
+    #formattedName
+    #formattedTitle
+    #v(0.12em)
+    #contactColumn
+  ]
   
-  set par(justify: true)
+  v(-0.15em)
 
   let formattedLanguageSkills = [
     #text(skills.languages.join(" • "))
@@ -85,14 +88,15 @@
       align(start, text(left))
     } else {
       grid(
-        columns: (1fr, 1fr),
+        columns: (1.45fr, 1fr),
+        column-gutter: 0.5em,
         align(start, text(left)),
         align(end, right),
       )
     } 
   }
 
-//  let parseContentList(contentList) = {
+// let parseContentList(contentList) = {
 //    if contentList.format == "bulletJoin" [
 //      #text(contentList.content.join(" • "))
 //    ] else if contentList.format == "bulletList" [
@@ -125,6 +129,7 @@
           )
         ]
         #s.content
+        #v(0.2em)
       ]
     }).join()
   }
@@ -133,25 +138,26 @@
     ensureArray(section).map(m => {
       [
         #backgroundTitle(m.title)
+        #v(0.12em)
         #parseSubSections(m.content)
       ]
     }).join()
   }
 
-  let mainSection = parseSection(main)
-  let sidebarSection = parseSection(sidebar)
+  let mainSection = block(inset: (left: 0.2em))[#parseSection(main)]
+  let sidebarSection = block(inset: (right: 0.2em))[#parseSection(sidebar)]
 
 
   grid(
-    columns: (1fr, 2fr),
-    column-gutter: 1em,
+    columns: (0.95fr, 2.05fr),
+    column-gutter: 1.5em,
     sidebarSection,
     mainSection,
   )
 
   // Main body.
   set par(justify: true)
-  show: columns.with(3, gutter: 1.3em)
+  show: columns.with(4, gutter: 0.8em)
 
   // body
 }
