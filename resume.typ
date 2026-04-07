@@ -144,18 +144,6 @@
         ),
       ),
     ),
-    section(
-      title: "Declaration",
-      content: (
-        subSection(
-          content: [
-            I hereby declare that the information above is true to the best of my knowledge and belief.
-            #v(2.5em)
-            *Date*: ................... #h(2.8em) *Signature*: ..................
-          ],
-        ),
-      ),
-    )
   ),
   sidebar: (
     section(
