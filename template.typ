@@ -38,6 +38,18 @@
   }
 
 
+  // Ensure we always have an array to safely call array helpers like `map`.
+  let ensureArray(value) = {
+    if type(value) == array {
+      value
+    } else if value == none {
+      ()
+    } else {
+      (value,)
+    }
+  }
+
+
   let formattedName = block(upper(text(2.5em, weight: "bold", theme, name)))
 
   let formattedTitle = block(upper(text(2.25em, gray.darken(50%), title)))
@@ -89,7 +101,7 @@
 //  }
 
   let parseSubSections(subSections) = {
-    subSections.map(s => {
+    ensureArray(subSections).map(s => {
       [
         #createLeftRight(
           left: secondaryTitle(s.title),
@@ -112,7 +124,7 @@
   }
 
   let parseSection(section) = {
-    section.map(m => {
+    ensureArray(section).map(m => {
       [
         #backgroundTitle(m.title)
         #parseSubSections(m.content)
