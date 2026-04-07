@@ -78,7 +78,7 @@
           content: list(
             spacing: 0.50em,
             [Responsible for troubleshooting and resolving bugs in Oracle Linux user space applications.],
-            [Worked on trace-cmd, SELinux, and other critical Linux user-space tools.],
+            [Worked on trace-cmd, *SELinux*, and other critical Linux user-space tools.],
             [Used *Crash utility* for postmortem analysis of Linux VM core dumps.],
             [Used g-core and GDB to analyze user-space process states and resolve intermittent hangs/memory issues.],
             [Managed lifecycle of bug fixes for critical Linux subsystems.],
@@ -251,7 +251,10 @@
     ),
     section(
       title: "Declaration",
-      content: [I hereby declare that the information provided is true and complete to the best of my knowledge.],
+      content: [I hereby declare that the information provided is true and complete to the best of my knowledge.
+      #v(2.5em)
+      *Date*: ................... #h(2.8em) *Signature*: ..................
+      ],
     ),
   ),
 )
