@@ -1,9 +1,17 @@
-This is an Attractive Resume Template built with Typst, an open source Latex alternative written in Rust, and compiles to PDF.
+This is an Attractive Resume Template built with Typst, an open source LaTeX alternative written in Rust that compiles to PDF.
 
-To compile it to pdf, make sure typst is installed. The provided flake.nix and .envrc is useful if you have nix and direnv installed. This template using the Mulish Google Font and is provided in the `assets/fonts` directory.
+Latest resume (Sagar, April 2026): [sagar_resume_april_2026.pdf](sagar_resume_april_2026.pdf)
 
-Mirror link at Typst.app https://typst.app/project/rLlknWbYc8XMaZc45BHlMl
+To compile your own PDF, make sure Typst is installed. The provided `flake.nix` and optional `.envrc` help set up a shell with Typst available. The template uses the Mulish Google Font bundled in `assets/fonts`.
 
-Preview:\
-<img src="assets/images/attractive-typst-resume-blue.png" width="400px" />
-<img src="assets/images/attractive-typst-resume-green.png" width="400px" />
+Build locally with the bundled fonts:
+
+```
+./build.sh
+```
+
+Or run Typst directly:
+
+```
+typst --font-path ./assets/fonts compile resume.typ resume.pdf
+```
