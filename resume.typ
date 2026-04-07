@@ -261,6 +261,9 @@
         [*Punjabi* — Conversational],
       ),
     ),
+    section(
+      title: "Declaration",
+      content: [I hereby declare that the information provided is true and complete to the best of my knowledge.],
+    ),
   ),
 )
-
