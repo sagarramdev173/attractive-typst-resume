@@ -101,7 +101,13 @@
 //  }
 
   let parseSubSections(subSections) = {
-    ensureArray(subSections).map(s => {
+    ensureArray(subSections).map(raw => {
+      // Allow callers to pass either subSection records or raw content lists/blocks.
+      let s = if type(raw) == dictionary { 
+        raw 
+      } else { 
+        (title: "", titleEnd: none, subTitle: none, subTitleEnd: none, content: raw) 
+      }
       [
         #createLeftRight(
           left: secondaryTitle(s.title),
